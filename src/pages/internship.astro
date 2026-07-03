@@ -1,0 +1,164 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+const locale = 'en';
+
+const clusters = [
+  {
+    id: 'law',
+    title: 'Law & Politics',
+    description: 'For students pursuing careers in law, public policy, or international relations. Gain hands-on exposure to UK legal practice, regulatory frameworks, and cross-border dispute resolution.',
+    tracks: [
+      { name: '2-Week Taster', badge: 'Introductory', detail: 'An introduction to KILC\'s legal practice. One case study and a final mentor review session.' },
+      { name: '4-Week Standard', badge: 'Standard', detail: 'Applied work across legal research, immigration, and regulatory compliance. Two case studies and weekly mentor feedback.' },
+      { name: '6-Week Extended', badge: 'Extended', detail: 'A comprehensive placement contributing to live legal projects, drafting work, and client-facing tasks. Weekly module assessments, a final project, and a completion certificate.' },
+    ],
+  },
+  {
+    id: 'business',
+    title: 'Business, Economics & Finance',
+    description: 'For students pursuing careers in business strategy, finance, or commercial advisory. Gain practical grounding in UK and international business strategy, financial analysis, market entry, and marketing.',
+    tracks: [
+      { name: '2-Week Taster', badge: 'Introductory', detail: 'An introduction to KILC\'s business and finance advisory practice. One case study and a final mentor review session.' },
+      { name: '4-Week Standard', badge: 'Standard', detail: 'Applied work across market strategy, financial due diligence, and commercial advisory. Two case studies and weekly mentor feedback.' },
+      { name: '6-Week Extended', badge: 'Extended', detail: 'A comprehensive placement contributing to live business projects, research, and client-facing work. Weekly module assessments, a final project, and a completion certificate.' },
+    ],
+  },
+];
+
+const benefits = [
+  { title: 'KILC Certificate', desc: 'A formal completion certificate issued by KILC upon successfully meeting all course requirements.' },
+  { title: 'Professional Reference', desc: 'A written reference from your mentor. Available on application after completing the Extended track.' },
+  { title: 'Research & Drafting Skills', desc: 'Hands-on training in legal and business research, case analysis, and professional writing.' },
+  { title: 'Cross-Border Knowledge', desc: 'Deep exposure to UK and international law, regulations, and commercial practice.' },
+  { title: 'Weekly Mentor Feedback', desc: 'KILC professionals provide structured feedback on your tasks and progress throughout the programme.' },
+  { title: 'Free Placement Matching', desc: 'Free employer matching for students completing the Extended track. KILC does not charge candidates any placement fee (Employment Agencies Act 1973 s.6(1)).' },
+];
+
+const eligibility = [
+  'University students from any discipline worldwide',
+  'A-level students considering careers in law, business, or international affairs',
+  'Students who need UK work experience to meet visa or career requirements',
+  'International students seeking to understand the UK legal and commercial environment',
+];
+---
+
+<PageLayout
+  title="Internship Programme - KILC"
+  description="KILC Internship Programme: fully online, mentor-led placements for university and A-level students worldwide, covering Law & Politics and Business, Economics & Finance."
+>
+  <Hero
+    title="Internship Programme"
+    subtitle="Fully online, mentor-led placements for university and A-level students worldwide."
+    backgroundImage="/images/services/university.jpg"
+    backgroundPosition="center"
+    locale={locale}
+  />
+
+  <!-- Introduction -->
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-sans font-bold text-brand-dark mb-6">About the Programme</h2>
+      <div class="space-y-4 text-gray-600 leading-relaxed">
+        <p>
+          The KILC Internship Programme provides structured, fully online placements for university and A-level students
+          worldwide. Working under the guidance of KILC professionals, participants gain practical exposure to UK legal
+          and commercial environments across two subject clusters: <strong>Law &amp; Politics</strong> and
+          <strong>Business, Economics &amp; Finance</strong>.
+        </p>
+        <p>
+          Placements are available in three durations — 2-week Taster, 4-week Standard, and 6-week Extended — so
+          students can choose the depth of engagement that suits their schedule and goals.
+        </p>
+        <p class="text-sm text-gray-500 italic">
+          Launch-phase disclaimer: this programme is currently in its inaugural cohort. All programme details are
+          subject to final legal and regulatory review prior to confirmation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subject Clusters -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-sans font-bold text-brand-dark text-center mb-12">Subject Clusters</h2>
+      <div class="space-y-16 mb-20">
+        {clusters.map((cluster) => (
+          <div>
+            <div class="flex items-start gap-4 mb-8">
+              <div>
+                <h3 class="text-2xl font-sans font-bold text-brand-dark">{cluster.title}</h3>
+                <p class="text-gray-500 text-sm mt-1 max-w-2xl">{cluster.description}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pl-0 md:pl-16">
+              {cluster.tracks.map((track) => (
+                <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-base font-semibold text-brand-dark">{track.name}</span>
+                    <span class="text-xs bg-brand-primary/10 text-brand-primary font-medium px-2 py-0.5 rounded-full">{track.badge}</span>
+                  </div>
+                  <p class="text-gray-600 text-sm leading-relaxed">{track.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-sans font-bold text-brand-dark text-center mb-10">What You Gain</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {benefits.map((b) => (
+          <div class="bg-gray-50 rounded-xl p-6">
+            <h4 class="font-semibold text-brand-dark mb-2">{b.title}</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Can Apply -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-sans font-bold text-brand-dark mb-8">Who Can Apply</h2>
+      <ul class="text-left space-y-3 max-w-xl mx-auto">
+        {eligibility.map((item) => (
+          <li class="flex items-start gap-3 text-gray-700">
+            <svg class="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How to Apply -->
+  <section class="py-16 bg-brand-dark text-white">
+    <div class="max-w-2xl mx-auto text-center px-4">
+      <h2 class="text-3xl font-sans font-bold mb-6">How to Apply</h2>
+      <p class="text-gray-300 leading-relaxed mb-8">
+        Applications are open year-round. Send your CV and a short cover note (max 300 words) indicating your preferred
+        subject cluster and track duration. Our team will respond within five working days.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a
+          href="/contact"
+          class="inline-block bg-brand-primary text-white font-semibold px-8 py-3 rounded-lg hover:bg-brand-secondary transition-colors"
+        >
+          Apply via Contact Form
+        </a>
+        <p class="text-gray-400 text-sm">
+          or email <a href="mailto:internship@kilc.co.uk" class="underline hover:text-white">internship@kilc.co.uk</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</PageLayout>
