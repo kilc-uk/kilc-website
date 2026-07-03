@@ -1,0 +1,159 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Hero from '../../components/Hero.astro';
+const locale = 'zh';
+
+const clusters = [
+  {
+    id: 'law',
+    title: '法律与政治',
+    description: '适合有志于法律、公共政策或国际关系职业的学生。深入了解英国法律实践、监管框架及跨境争议解决。',
+    tracks: [
+      { name: '2周入门课程', badge: '入门级', detail: '了解KILC的法律实践领域，包括一个案例研究和最终导师点评。' },
+      { name: '4周标准课程', badge: '标准', detail: '深入学习移民法、企业合规及国际监管工作，包括两个案例研究和每周导师反馈。' },
+      { name: '6周扩展课程', badge: '扩展', detail: '全面参与KILC法律专业人员的实际研究和起草工作，包括每周模块评估、最终项目及结业证书和专业推荐信。' },
+    ],
+  },
+  {
+    id: 'business',
+    title: '商业、经济与金融',
+    description: '适合有志于商业战略、金融或商业咨询职业的学生。了解KILC的商业与金融咨询实践，包括市场战略、财务尽职调查及商业顾问工作。',
+    tracks: [
+      { name: '2周入门课程', badge: '入门级', detail: '了解KILC的商业与金融咨询实践，包括一个案例研究和最终导师点评。' },
+      { name: '4周标准课程', badge: '标准', detail: '市场战略、财务尽职调查及商业顾问工作，包括两个案例研究和每周导师反馈。' },
+      { name: '6周扩展课程', badge: '扩展', detail: '全面参与实际商业项目、研究和面向客户的工作，包括每周模块评估、最终项目及结业证书。' },
+    ],
+  },
+];
+
+const benefits = [
+  { title: 'KILC结业证书', desc: '成功完成所有课程要求后，由KILC颁发的结业证书。' },
+  { title: '专业推荐信', desc: '由您的导师撰写的书面推荐信，完成扩展课程后可申请。' },
+  { title: '研究与起草技能', desc: '在法律及商业研究、案例分析和专业写作方面的实践训练。' },
+  { title: '跨境知识', desc: '深入了解英国及国际法律、法规和商业实践。' },
+  { title: '每周导师反馈', desc: 'KILC专业人员在整个课程期间对您的任务和进度提供结构化反馈。' },
+  { title: '免费就业安置匹配', desc: '为完成扩展课程的学员提供免费的雇主匹配服务，为候选人提供就业安置。KILC不向候选人收取任何安置费用（《1973年就业中介法》第6(1)条）。' },
+];
+
+const eligibility = [
+  '全球各专业在读大学生',
+  '考虑从事法律、商业或国际事务职业的A-level学生',
+  '需要英国工作经验以满足签证或职业需求的学生',
+  '希望了解英国法律及商业环境的国际学生',
+];
+---
+
+<PageLayout
+  title="实习项目 - KILC"
+  description="KILC实习项目：面向全球大学生及A-level学生的全程在线、导师带领实习，涵盖法律与政治及商业、经济与金融两个方向。"
+>
+  <Hero
+    title="实习项目"
+    subtitle="面向全球大学生及A-level学生的全程在线、导师带领实习项目。"
+    backgroundImage="/images/services/university.jpg"
+    backgroundPosition="center"
+    locale={locale}
+  />
+
+  <!-- Introduction -->
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-sans font-bold text-brand-dark mb-6">项目介绍</h2>
+      <div class="space-y-4 text-gray-600 leading-relaxed">
+        <p>
+          KILC实习项目为全球大学生及A-level学生提供结构化的全程在线实习。在KILC专业人员的指导下，学员将在
+          <strong>法律与政治</strong>和<strong>商业、经济与金融</strong>两个专业方向上获得英国法律及商业环境的实践经验。
+        </p>
+        <p>
+          实习分为三个时长可选：2周入门课程、4周标准课程和6周扩展课程，学员可根据自身时间安排和目标选择合适的参与深度。
+        </p>
+        <p class="text-sm text-gray-500 italic">
+          启动阶段声明：本项目目前正处于首届招生阶段。所有项目详情须经最终法律及规审查后最终确认。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subject Clusters -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-sans font-bold text-brand-dark text-center mb-12">专业方向</h2>
+      <div class="space-y-16 mb-20">
+        {clusters.map((cluster) => (
+          <div>
+            <div class="flex items-start gap-4 mb-8">
+              <div>
+                <h3 class="text-2xl font-sans font-bold text-brand-dark">{cluster.title}</h3>
+                <p class="text-gray-500 text-sm mt-1 max-w-2xl">{cluster.description}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pl-0 md:pl-16">
+              {cluster.tracks.map((track) => (
+                <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-base font-semibold text-brand-dark">{track.name}</span>
+                    <span class="text-xs bg-brand-primary/10 text-brand-primary font-medium px-2 py-0.5 rounded-full">{track.badge}</span>
+                  </div>
+                  <p class="text-gray-600 text-sm leading-relaxed">{track.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-sans font-bold text-brand-dark text-center mb-10">您将获得</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {benefits.map((b) => (
+          <div class="bg-gray-50 rounded-xl p-6">
+            <h4 class="font-semibold text-brand-dark mb-2">{b.title}</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Can Apply -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-sans font-bold text-brand-dark mb-8">申请资格</h2>
+      <ul class="text-left space-y-3 max-w-xl mx-auto">
+        {eligibility.map((item) => (
+          <li class="flex items-start gap-3 text-gray-700">
+            <svg class="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How to Apply -->
+  <section class="py-16 bg-brand-dark text-white">
+    <div class="max-w-2xl mx-auto text-center px-4">
+      <h2 class="text-3xl font-sans font-bold mb-6">如何申请</h2>
+      <p class="text-gray-300 leading-relaxed mb-8">
+        申请全年开放。请发送您的简历和简短求职信（不超过300字），注明您偏好的学科方向和课程时长，我们的团队将在五个工作日内回复。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a
+          href="/zh/contact-us"
+          class="inline-block bg-brand-primary text-white font-semibold px-8 py-3 rounded-lg hover:bg-brand-secondary transition-colors"
+        >
+          通过联系表单申请
+        </a>
+        <p class="text-gray-400 text-sm">
+          或发送邮件至 <a href="mailto:internship@kilc.co.uk" class="underline hover:text-white">internship@kilc.co.uk</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</PageLayout>
