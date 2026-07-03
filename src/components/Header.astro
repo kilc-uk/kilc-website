@@ -2,14 +2,11 @@
 import LanguageToggle from './LanguageToggle.astro';
 import { t, getAlternateUrl } from '../i18n/utils';
 import type { Locale } from '../i18n/utils';
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
 const currentPath = Astro.url.pathname;
-
 const navItems = [
   { label: t(locale, 'nav.home'), href: locale === 'zh' ? '/zh' : '/' },
   { label: t(locale, 'nav.about'), href: locale === 'zh' ? '/zh/about' : '/about' },
@@ -24,6 +21,7 @@ const navItems = [
       { label: t(locale, 'nav.studentServices'), href: locale === 'zh' ? '/zh/student-services' : '/student-services' },
       { label: t(locale, 'nav.estateInvestment'), href: locale === 'zh' ? '/zh/real-estate-investment-protection' : '/estate-investment' },
       { label: t(locale, 'nav.companyFormation'), href: locale === 'zh' ? '/zh/company-formation' : '/company-formation' },
+      { label: t(locale, 'nav.internship'), href: locale === 'zh' ? '/zh/internship' : '/internship' },
     ],
   },
   { label: t(locale, 'nav.xos'), href: locale === 'zh' ? '/zh/xos' : '/xos' },
@@ -32,7 +30,6 @@ const navItems = [
   { label: t(locale, 'nav.blog'), href: locale === 'zh' ? '/zh/blogs' : '/blogs' },
   { label: t(locale, 'nav.contact'), href: locale === 'zh' ? '/zh/contact-us' : '/contact' },
 ];
-
 const alternatePath = getAlternateUrl(currentPath, locale);
 ---
 
@@ -59,26 +56,25 @@ const alternatePath = getAlternateUrl(currentPath, locale);
                 ]}
               >
                 {item.label}
-                <svg class="w-3 h-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
-              <div class="absolute left-0 top-full pt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                <div class="bg-white rounded-lg shadow-lg border border-gray-100 py-2 min-w-[220px]">
-                  {item.children.map((child) => (
-                    <a
-                      href={child.href}
-                      class:list={[
-                        'block px-4 py-2 text-sm transition-colors',
-                        currentPath === child.href
-                          ? 'text-brand-primary bg-brand-light'
-                          : 'text-gray-700 hover:text-brand-primary hover:bg-gray-50',
-                      ]}
-                    >
-                      {child.label}
-                    </a>
-                  ))}
-                </div>
+              <!-- Dropdown -->
+              <div class="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-gray-100 py-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                {item.children.map((child) => (
+                  <a
+                    href={child.href}
+                    class:list={[
+                      'block px-4 py-2 text-sm rounded-md transition-colors',
+                      currentPath === child.href || (child.href !== '/' && child.href !== '/zh' && currentPath.startsWith(child.href))
+                        ? 'text-brand-primary bg-brand-light'
+                        : 'text-gray-700 hover:text-brand-primary hover:bg-gray-50',
+                    ]}
+                  >
+                    {child.label}
+                  </a>
+                ))}
               </div>
             </div>
           ) : (
@@ -86,7 +82,7 @@ const alternatePath = getAlternateUrl(currentPath, locale);
               href={item.href}
               class:list={[
                 'px-3 py-2 text-sm font-medium rounded-md transition-colors',
-                currentPath === item.href || (item.href !== '/' && item.href !== '/zh' && currentPath.startsWith(item.href))
+                currentPath === item.href
                   ? 'underline underline-offset-4 text-gray-900'
                   : 'text-gray-700 hover:text-brand-primary hover:bg-gray-50',
               ]}
@@ -95,20 +91,20 @@ const alternatePath = getAlternateUrl(currentPath, locale);
             </a>
           )
         ))}
-        <LanguageToggle locale={locale} alternatePath={alternatePath} />
       </nav>
 
-      <!-- Mobile menu button -->
-      <div class="flex items-center gap-2 lg:hidden">
+      <!-- Right controls: Language toggle -->
+      <div class="flex items-center gap-3">
         <LanguageToggle locale={locale} alternatePath={alternatePath} />
+
+        <!-- Mobile menu button -->
         <button
           id="mobile-menu-btn"
-          type="button"
-          class="p-2 rounded-md text-gray-700 hover:text-brand-primary hover:bg-gray-50"
+          class="lg:hidden p-2 rounded-md text-gray-700 hover:text-brand-primary hover:bg-gray-50 transition-colors"
           aria-label="Open menu"
         >
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
@@ -117,7 +113,7 @@ const alternatePath = getAlternateUrl(currentPath, locale);
 
   <!-- Mobile Nav -->
   <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white">
-    <nav class="max-w-7xl mx-auto px-4 py-4 space-y-1">
+    <div class="max-w-7xl mx-auto px-4 py-4 space-y-1">
       {navItems.map((item) => (
         <>
           <a
@@ -146,7 +142,7 @@ const alternatePath = getAlternateUrl(currentPath, locale);
           ))}
         </>
       ))}
-    </nav>
+    </div>
   </div>
 </header>
 
